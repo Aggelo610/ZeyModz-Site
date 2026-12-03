@@ -1,4 +1,4 @@
-const authForm = document.querySelector('#authForm');
+﻿const authForm = document.querySelector('#authForm');
 const authMessage = document.querySelector('#message');
 function postLoginPath(){const value=new URLSearchParams(location.search).get('next')||sessionStorage.getItem('smokePostLoginPath')||'/dashboard';try{const path=new URL(value,location.origin);return path.origin===location.origin&&path.pathname==='/dashboard'?path.pathname+path.search+path.hash:'/dashboard';}catch{return '/dashboard';}}
 
@@ -15,7 +15,7 @@ async function sendAuth(action, payload) {
     body: JSON.stringify({ action, client: 'web', ...payload }),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.message || 'Não foi possível concluir.');
+  if (!response.ok) throw new Error(result.message || 'Could not complete the request.');
   return result;
 }
 
@@ -28,9 +28,9 @@ function configureRegistration() {
     email.closest('label').hidden = true;
   }
   const submit = authForm.querySelector('[type="submit"]');
-  if (submit) submit.textContent = 'Criar conta e autorizar Discord ↗';
+  if (submit) submit.textContent = 'Create account and authorize Discord ↗';
   const intro = authForm.closest('.auth-card')?.querySelector(':scope > p');
-  if (intro) intro.textContent = 'Seu e-mail verificado será obtido com segurança pelo Discord.';
+  if (intro) intro.textContent = 'Your verified email will be securely retrieved via Discord.';
 }
 
 configureRegistration();
@@ -49,17 +49,17 @@ document.addEventListener('submit', async event => {
     const values = Object.fromEntries(new FormData(form));
     const result = await sendAuth(form.dataset.action, values);
     if (result.url && result.requiresDiscord) {
-      showAuthMessage('Redirecionando para a autorização obrigatória do Discord…');
+      showAuthMessage('Redirecting to required Discord authorization…');
       location.assign(result.url);
       return;
     }
     if (result.requiresTotp) {
-      showAuthMessage(result.message || 'Informe o código do aplicativo autenticador.');
+      showAuthMessage(result.message || 'Enter the code from your authenticator app.');
       form.elements.code?.focus();
       return;
     }
     if (result.token) {
-      if (window.SmokeSession) window.SmokeSession.set(result.token, result.expiresAt);
+      if (window.MedusaSession) window.MedusaSession.set(result.token, result.expiresAt);
       else sessionStorage.setItem('auroraToken', result.token);
       const target=postLoginPath();sessionStorage.removeItem('smokePostLoginPath');location.assign(target);
       return;
@@ -69,9 +69,9 @@ document.addEventListener('submit', async event => {
       location.assign('/login?registered=1');
       return;
     }
-    showAuthMessage(result.message || 'A resposta não iniciou a autorização. Tente novamente.');
+    showAuthMessage(result.message || 'The response did not start the authorization. Please try again.');
   } catch (error) {
-    showAuthMessage(error.message || 'Não foi possível conectar. Tente novamente.');
+    showAuthMessage(error.message || 'Could not connect. Please try again.');
   } finally {
     if (button) button.disabled = false;
   }
@@ -101,9 +101,11 @@ if (authCard) {
 
 if (authForm?.dataset.action === 'register') {
   const socialInfo = document.querySelector('#socialConfig');
-  if (socialInfo) socialInfo.textContent = 'O Discord é obrigatório para verificar o e-mail e concluir o cadastro.';
+  if (socialInfo) socialInfo.textContent = 'Discord is required to verify your email and complete registration.';
   new MutationObserver(() => {
     authForm.hidden = false;
     configureRegistration();
   }).observe(authForm, { attributes: true, attributeFilter: ['hidden'] });
 }
+
+

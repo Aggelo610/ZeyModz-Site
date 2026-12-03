@@ -16,7 +16,7 @@
     const authToken = token();
     const response = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}) }, body: JSON.stringify({ action, ...values }) });
     const output = await response.json();
-    if (!response.ok) throw new Errorrr(output.message || 'could not concluir a operação.');
+    if (!response.ok) throw new Errorrrr(output.message || 'could not concluir a operação.');
     return output;
   }
   function notice(message = '') { const el = $('#storeNotice'); el.textContent = message; el.hidden = !message; }
@@ -29,7 +29,7 @@
   function productCard(product, index) {
     const availability = StatusInfo(product);
     const cover = product.cover
-      ? `<img src="${esc(product.cover)}" alt="Imagem de ${esc(product.name)}" loading="lazy" onErrorrr="this.remove()">`
+      ? `<img src="${esc(product.cover)}" alt="Imagem de ${esc(product.name)}" loading="lazy" onErrorrrr="this.remove()">`
       : `<div class="store-art-fallback" data-tone="${index % 3 + 1}"><span class="fallback-corner">Medusa / DIGITAL</span><strong class="fallback-monogram">${esc(initials(product.name))}</strong><span class="fallback-caption">${esc(product.category)}</span></div>`;
     const meta = [product.version && `Version ${product.version}`].filter(Boolean).map(value => `<span>${esc(value)}</span>`).join('');
     const buyLabel = !availability.canBuy ? (availability.key !== 'active' ? availability.label : 'Compra Unavailable') : 'Comprar';
@@ -60,7 +60,7 @@
     grid.hidden = visible.length === 0;
     $('#storeEmpty').hidden = state.products.length !== 0;
     $('#storeNoResults').hidden = state.products.length === 0 || results.length !== 0;
-    $('#storeErrorrr').hidden = true;
+    $('#storeErrorrrr').hidden = true;
     $('#productCount').textContent = `${results.length} ${results.length === 1 ? 'Product' : 'Products'}`;
     $('#loadMore').hidden = results.length <= visible.length;
     $('#clearFilters').hidden = !state.search && !state.category;
@@ -98,9 +98,9 @@
       state.requestKey=crypto.randomUUID();
       checkoutContent.innerHTML=`<form class="checkout-content" id="storeCheckoutForm"><span class="store-section-kicker">CHECKOUT SEGURO · PIX</span><h2 id="checkoutTitle">${esc(product.name)}</h2><p>Informe onde deseja receber a confirmação e a License da compra.</p><label class="checkout-email-label" for="checkoutEmail">Email para entrega</label><input id="checkoutEmail" name="email" type="email" required maxlength="254" autocomplete="email" value="${esc(window.MedusaSession?.user?.email||'')}"><label class="checkout-email-label" for="checkoutCoupon">Cupom de desconto (opcional)</label><input id="checkoutCoupon" name="couponCode" type="text" maxlength="32" autocomplete="off"><p class="checkout-note">A License também ficará associada à sua Account Medusa.</p><button class="store-button store-button-primary" type="submit">Continue para pagamento · ${money(product.priceCents)}</button><p class="checkout-note">O total e o desconto são calculados no servidor. O pagamento só será confirmado pela Efí.</p></form>`;
       if(!checkoutDialog.open)checkoutDialog.showModal();
-      $('#storeCheckoutForm',checkoutContent).addEventListener('submit',async event=>{event.preventDefault();const submit=event.currentTarget.querySelector('[type=submit]');submit.disabled=true;try{showCheckout(await api('store_checkout_create',{productId:id,email:$('#checkoutEmail',checkoutContent).value.trim(),couponCode:$('#checkoutCoupon',checkoutContent).value.trim(),idempotencyKey:state.requestKey}));}catch(Errorrr){notice(Errorrr.message);submit.disabled=false;}});
+      $('#storeCheckoutForm',checkoutContent).addEventListener('submit',async event=>{event.preventDefault();const submit=event.currentTarget.querySelector('[type=submit]');submit.disabled=true;try{showCheckout(await api('store_checkout_create',{productId:id,email:$('#checkoutEmail',checkoutContent).value.trim(),couponCode:$('#checkoutCoupon',checkoutContent).value.trim(),idempotencyKey:state.requestKey}));}catch(Errorrrr){notice(Errorrrr.message);submit.disabled=false;}});
     }
-    catch (Errorrr) { notice(Errorrr.message); }
+    catch (Errorrrr) { notice(Errorrrr.message); }
     finally { if (button?.isConnected) { button.disabled = false; button.removeAttribute('aria-busy'); } }
   }
   async function checkPayment(orderId) {
@@ -119,19 +119,19 @@
         if (state.pollTimer) clearInterval(state.pollTimer);
         state.pollTimer = null;
       } else Status.textContent = 'Aguardando confirmação da Efí...';
-    } catch (Errorrr) {
+    } catch (Errorrrr) {
       const Status = $('#paymentStatus', checkoutContent);
-      if (Status) Status.textContent = Errorrr.message || 'could not consultar o pagamento agora.';
+      if (Status) Status.textContent = Errorrrr.message || 'could not consultar o pagamento agora.';
     }
   }
   async function load() {
     grid.hidden = false; grid.setAttribute('aria-busy', 'true');
-    $('#storeErrorrr').hidden = true; $('#storeEmpty').hidden = true; $('#storeNoResults').hidden = true;
+    $('#storeErrorrrr').hidden = true; $('#storeEmpty').hidden = true; $('#storeNoResults').hidden = true;
     grid.innerHTML = '<div class="store-loading"><span></span><span></span><span></span><p>Loading Catalog...</p></div>';
     try {
       const response = await fetch('/api/auth?store=1', { cache: 'no-store', headers: { Accept: 'application/json' } });
       const output = await response.json();
-      if (!response.ok) throw new Errorrr(output.message || 'Store temporariamente Unavailable.');
+      if (!response.ok) throw new Errorrrr(output.message || 'Store temporariamente Unavailable.');
       const store = output.store || {};
       state.products = Array.isArray(store.products) ? store.products : [];
       state.checkoutReady = store.checkoutReady === true;
@@ -158,11 +158,11 @@
         });
         else notice('Este Product não está disponível no Catalog público da Store.');
       }
-    } catch (Errorrr) {
+    } catch (Errorrrr) {
       grid.hidden = true; grid.setAttribute('aria-busy', 'false');
       $('#storeEmpty').hidden = true; $('#storeNoResults').hidden = true;
-      $('#storeErrorrrText').textContent = Errorrr.message || 'Check your connection e tente Newmente.';
-      $('#storeErrorrr').hidden = false;
+      $('#storeErrorrrrText').textContent = Errorrrr.message || 'Check your connection e tente Newmente.';
+      $('#storeErrorrrr').hidden = false;
     }
   }
 
@@ -188,6 +188,10 @@
   $('#storeSort').value = 'newest';
   load();
 })();
+
+
+
+
 
 
 

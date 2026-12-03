@@ -1,16 +1,16 @@
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+﻿const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const periods = [
-  { from: 5, to: 12, greeting: 'Bom dia', eyebrow: 'BOM DIA · UM NOVO DIA COMEÇA', messages: [
-    'Que seu dia comece leve e traga boas descobertas.', 'Um novo dia, novas possibilidades. Que bom ter você por aqui.', 'Comece no seu ritmo: seu espaço Smoke está pronto.', 'Que hoje tenha boas ideias, boas conexões e tempo para você.', 'Cada dia abre uma nova oportunidade. Aproveite a sua.', 'Um bom começo pode mudar o resto do dia. Vamos nessa?', 'Respire fundo: hoje também pode ser um ótimo dia.'
+  { from: 5, to: 12, greeting: 'Good morning', eyebrow: 'GOOD MORNING · A NEW DAY BEGINS', messages: [
+    'May your day start light and bring good discoveries.', 'A new day, new possibilities. Great to have you here.', 'Start at your own pace: your Medusa space is ready.', 'May today bring great ideas, great connections, and time for yourself.', 'Each day opens a new opportunity. Make the most of yours.', 'A good start can change the rest of the day. Let\'s go?', 'Take a deep breath: today can be a great day too.'
   ] },
-  { from: 12, to: 18, greeting: 'Boa tarde', eyebrow: 'BOA TARDE · SIGA NO SEU RITMO', messages: [
-    'Que a segunda metade do seu dia venha com boas notícias.', 'Uma pausa, uma nova ideia e seu próximo passo.', 'Ainda há muito de bom para acontecer hoje.', 'Sua tarde merece uma boa conexão. Entre e fique à vontade.', 'Continue de onde parou. Estamos por aqui.', 'Que sua tarde seja produtiva, tranquila e cheia de boas surpresas.', 'Um passo de cada vez também leva longe.'
+  { from: 12, to: 18, greeting: 'Good afternoon', eyebrow: 'GOOD AFTERNOON · KEEP YOUR PACE', messages: [
+    'May the second half of your day bring good news.', 'A pause, a new idea and your next step.', 'There is still plenty of good things to happen today.', 'Your afternoon deserves a good connection. Come in and make yourself at home.', 'Pick up where you left off. We\'re here.', 'May your afternoon be productive, calm, and full of good surprises.', 'One step at a time still goes a long way.'
   ] },
-  { from: 18, to: 24, greeting: 'Boa noite', eyebrow: 'BOA NOITE · QUE BOM TER VOCÊ AQUI', messages: [
-    'Desacelere, explore e aproveite seu espaço.', 'Que sua noite termine com uma boa descoberta.', 'Seu espaço está pronto para quando você quiser continuar.', 'Feche o dia com calma. Amanhã tem mais.', 'Uma boa noite também combina com novas ideias.', 'Obrigado por passar por aqui. Faça deste espaço o seu.', 'Que o resto da noite seja leve e do seu jeito.'
+  { from: 18, to: 24, greeting: 'Good evening', eyebrow: 'GOOD EVENING · GREAT TO HAVE YOU HERE', messages: [
+    'Slow down, explore and enjoy your space.', 'May your evening end with a good discovery.', 'Your space is ready whenever you want to continue.', 'Close the day calmly. More tomorrow.', 'A good evening also goes well with new ideas.', 'Thanks for stopping by. Make this space your own.', 'May the rest of the evening be light and your way.'
   ] },
-  { from: 0, to: 5, greeting: 'Boa noite', eyebrow: 'BOA NOITE · SEU ESPAÇO ESTÁ ABERTO', messages: [
-    'Ainda acordado? Entre com calma e fique à vontade.', 'Seu espaço Smoke está aqui quando você precisar.', 'Que este momento traga uma pausa tranquila.', 'Sem pressa: continue de onde parou.', 'Uma boa ideia pode surgir a qualquer hora.', 'Cuide do seu tempo. Estamos por aqui quando voltar.', 'Bem-vindo. Faça uma pausa e aproveite seu espaço.'
+  { from: 0, to: 5, greeting: 'Good evening', eyebrow: 'GOOD EVENING · YOUR SPACE IS OPEN', messages: [
+    'Still up? Come in calmly and make yourself at home.', 'Your Medusa space is here whenever you need it.', 'May this moment bring a quiet pause.', 'No rush: pick up where you left off.', 'A good idea can come at any time.', 'Take care of your time. We\'re here when you\'re back.', 'Welcome. Take a break and enjoy your space.'
   ] }
 ];
 const updateDailyWelcome = () => {
@@ -29,9 +29,9 @@ updateDailyWelcome();
 setInterval(updateDailyWelcome, 60_000);
 
 const slides = [
-  { slot: 'library', kicker: '01 / BIBLIOTECA', title: 'Seus produtos, em um só lugar.', copy: 'Acesse sua biblioteca com clareza e facilidade.' },
-  { slot: 'updates', kicker: '02 / NOVIDADES', title: 'Acompanhe o que vem a seguir.', copy: 'Fique por dentro das novidades da Smoke.' },
-  { slot: 'support', kicker: '03 / SUPORTE', title: 'Conte com a gente.', copy: 'Encontre ajuda sempre que precisar.' }
+  { slot: 'library', kicker: '01 / LIBRARY', title: 'Your products, all in one place.', copy: 'Access your library with clarity and ease.' },
+  { slot: 'updates', kicker: '02 / UPDATES', title: 'Follow what\'s coming next.', copy: 'Stay up to date with Medusa news.' },
+  { slot: 'support', kicker: '03 / SUPPORT', title: 'Count on us.', copy: 'Find help whenever you need it.' }
 ];
 for (const gallery of document.querySelectorAll('[data-auth-gallery]')) {
   const image = gallery.querySelector('[data-auth-gallery-image]');
@@ -66,3 +66,5 @@ fetch('/api/auth?showcase=1', { cache: 'no-store' }).then(response => response.o
   window.smokeShowcaseImages = payload?.images || {};
   window.dispatchEvent(new Event('smoke-showcase-ready'));
 }).catch(() => { window.smokeShowcaseImages = {}; });
+
+
