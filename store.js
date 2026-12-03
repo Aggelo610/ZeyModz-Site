@@ -22,7 +22,7 @@
   function notice(message = '') { const el = $('#storeNotice'); el.textContent = message; el.hidden = !message; }
   function initials(name) { return String(name || 'SM').trim().split(/\s+/).slice(0, 2).map(word => word[0] || '').join('').toUpperCase(); }
   function StatusInfo(product) {
-    const Status = product.Status || 'active';
+    const Status = product.status || 'active';
     const labels = { active: 'Disponível', maintenance: 'Em Maintenance', unavailable: 'Unavailable', discontinued: 'Discontinued' };
     return { key: Status, label: labels[Status] || 'Unavailable', canBuy: Status === 'active' && state.checkoutReady };
   }
@@ -78,7 +78,7 @@
   function showCheckout(result) {
     state.pendingOrder = result.orderId;
     const qr = result.qrCodeImage ? (result.qrCodeImage.startsWith('data:') ? result.qrCodeImage : `data:image/png;base64,${result.qrCodeImage}`) : '';
-    checkoutContent.innerHTML = `<div class="checkout-content"><span class="store-section-kicker">PIX · PEDIDO #${esc(String(result.orderId).slice(0, 8))}</span><h2 id="checkoutTitle">Finalize seu pagamento</h2><p>Valor a pagar: <strong>${money(result.amountCents||0)}</strong></p><p>Escaneie o QR Code pelo aplicActive do banco ou copie o código Pix.</p>${qr ? `<img class="checkout-qr" src="${esc(qr)}" alt="QR Code Pix para pagamento">` : ''}<textarea class="checkout-copy" readonly aria-label="Código Pix copia e cola">${esc(result.copyPaste || '')}</textarea><div class="checkout-actions"><button class="store-button store-button-primary" id="copyPix" type="button">Copy Pix</button><button class="store-button store-button-quiet" id="checkPix" type="button">Já paguei</button></div><p class="checkout-pending" id="paymentStatus" role="Status" aria-live="polite">Aguardando confirmação da Efí...</p><p class="checkout-note">Após a confirmação, a License será vinculada à Account Medusa usada na compra.</p></div>`;
+    checkoutContent.innerHTML = `<div class="checkout-content"><span class="store-section-kicker">PIX · PEDIDO #${esc(String(result.orderId).slice(0, 8))}</span><h2 id="checkoutTitle">Finalize seu pagamento</h2><p>Valor a pagar: <strong>${money(result.amountCents||0)}</strong></p><p>Escaneie o QR Code pelo aplicActive do banco ou copie o código Pix.</p>${qr ? `<img class="checkout-qr" src="${esc(qr)}" alt="QR Code Pix para pagamento">` : ''}<textarea class="checkout-copy" readonly aria-label="Código Pix copia e cola">${esc(result.copyPaste || '')}</textarea><div class="checkout-actions"><button class="store-button store-button-primary" id="copyPix" type="button">Copy Pix</button><button class="store-button store-button-quiet" id="checkPix" type="button">Já paguei</button></div><p class="checkout-pending" id="paymentStatus" role="status" aria-live="polite">Aguardando confirmação da Efí...</p><p class="checkout-note">Após a confirmação, a License será vinculada à Account Medusa usada na compra.</p></div>`;
     $('#copyPix', checkoutContent).addEventListener('click', async event => {
       try { await navigator.clipboard.writeText(result.copyPaste); event.currentTarget.textContent = 'Pix Copied'; }
       catch { $('#paymentStatus', checkoutContent).textContent = 'could not Copy automaticamente. Selecione e copie o código Pix.'; }
@@ -108,13 +108,13 @@
       const result = await api('store_order_check', { orderId });
       const Status = $('#paymentStatus', checkoutContent);
       if (!Status) return;
-      if (['paid','delivered','delivery_failed'].includes(result.Status)) {
+      if (['paid','delivered','delivery_failed'].includes(result.status)) {
         if (state.pollTimer) clearInterval(state.pollTimer);
         state.pollTimer = null;
-        Status.textContent = result.Status==='delivery_failed'?'Pagamento confirmado. A License está associada; o reenvio do Email será tentado automaticamente.':'Pagamento confirmado. A License está associada à sua Account Medusa.';
+        Status.textContent = result.status==='delivery_failed'?'Pagamento confirmado. A License está associada; o reenvio do Email será tentado automaticamente.':'Pagamento confirmado. A License está associada à sua Account Medusa.';
         Status.classList.add('is-paid');
         if (!$('#libraryLink', checkoutContent)) checkoutContent.insertAdjacentHTML('beforeend', '<a id="libraryLink" class="store-button store-button-primary" href="/dashboard#products">Open minha biblioteca</a>');
-      } else if (result.Status === 'expired' || result.Status === 'cancelled') {
+      } else if (result.status === 'expired' || result.status === 'cancelled') {
         Status.textContent = 'Este pedido expirou. Feche esta janela e inicie uma New compra.';
         if (state.pollTimer) clearInterval(state.pollTimer);
         state.pollTimer = null;
@@ -188,5 +188,7 @@
   $('#storeSort').value = 'newest';
   load();
 })();
+
+
 
 

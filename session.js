@@ -35,5 +35,5 @@
     return token;
   }
 
-  window.SmokeSession = Object.freeze({ set, get, clear });
+  window.MedusaSession = Object.freeze({ set, get, clear });
 })();
