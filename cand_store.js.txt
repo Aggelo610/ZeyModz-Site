@@ -1,0 +1,38 @@
+﻿"${esc(category)}"
+"${state.category === ''}"
+"${state.category === category}"
+"CÃ³digo Pix copia e cola"
+"detail-description"
+"QR Code Pix para pagamento"
+"store-card-category"
+"store-card-description"
+"store-category ${state.category === '' ? 'is-active' : ''}"
+"store-category ${state.category === category ? 'is-active' : ''}"
+"store-category-icon"
+'#storeCategories'
+'#storeDescription'
+'/loja'
+'[data-category]'
+'<div class="store-loading"><span></span><span></span><span></span><p>Carregando catÃ¡logo...</p></div>'
+'Aguardando confirmaÃ§Ã£o da EfÃ­...'
+'Compra indisponÃ­vel'
+'Comprar'
+'DisponÃ­vel'
+'DocumentaÃ§Ã£o'
+'Em manutenÃ§Ã£o'
+'Este pedido expirou. Feche esta janela e inicie uma nova compra.'
+'Este produto nÃ£o estÃ¡ disponÃ­vel no catÃ¡logo pÃºblico da loja.'
+'IndisponÃ­vel'
+'Loja temporariamente indisponÃ­vel.'
+'NÃ£o foi possÃ­vel concluir a operaÃ§Ã£o.'
+'NÃ£o foi possÃ­vel consultar o pagamento agora.'
+'NÃ£o foi possÃ­vel copiar automaticamente. Selecione e copie o cÃ³digo Pix.'
+'Pagamento confirmado. A licenÃ§a estÃ¡ associada Ã  sua conta Smoke.'
+'Pagamento confirmado. A licenÃ§a estÃ¡ associada; o reenvio do e-mail serÃ¡ tentado automaticamente.'
+'Pix copiado'
+'produto'
+'Produto digital Smoke.'
+'produtos'
+'Produtos digitais para o seu prÃ³ximo nÃ­vel.'
+'Verifique sua conexÃ£o e tente novamente.'
+'VersÃ£o'

@@ -1,0 +1,35 @@
+﻿"${s.staff?'UsuÃ¡rio, e-mail ou assuntoâ€¦':'Pesquisar assuntoâ€¦'}"
+"category"
+"Descreva o problema e os passos que jÃ¡ tentou."
+"Escreva sua mensagemâ€¦"
+"Ex.: preciso de ajuda com minha licenÃ§a"
+"HistÃ³rico do chamado"
+"support-ticket ${s.id===r.id?'selected':''}"
+"support-ticket-owner"
+"support-ticket-top"
+'[data-ticket]'
+'<button class="button" data-support-new>Abrir meu primeiro chamado â†’</button>'
+'<div class="support-list-empty"><strong>Nenhum chamado encontrado</strong><p>Os atendimentos aparecerÃ£o aqui.</p></div>'
+'<div class="support-list-empty">Carregando chamadoâ€¦</div>'
+'<div class="support-notice">Chamado encerrado. O histÃ³rico continua disponÃ­vel.</div>'
+'â€”'
+'Abra um chamado com sua dÃºvida. A resposta ficarÃ¡ registrada mesmo quando vocÃª sair.'
+'Abra um chamado e acompanhe as respostas da equipe.'
+'Acompanhe a fila, consulte os dados do cliente e responda em um sÃ³ lugar.'
+'Aguardando equipe'
+'Atendimento anterior'
+'Encerrado'
+'Encerrar este atendimento? O histÃ³rico continuarÃ¡ disponÃ­vel.'
+'EQUIPE Â· '
+'LicenÃ§a ou acesso'
+'NÃ£o atribuÃ­do'
+'nÃ£o verificado'
+'Problema tÃ©cnico'
+'Selecione um chamado para consultar o histÃ³rico e atender o cliente.'
+'Sem e-mail'
+'Sua fila estÃ¡ aqui.'
+'Sua resposta'
+'ticket_reply'
+'tickets'
+'verificado'
+'VocÃª tem um canal direto.'

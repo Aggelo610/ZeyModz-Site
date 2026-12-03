@@ -1,0 +1,4 @@
+﻿'â–¶ Animar'
+'â…¡ Pausar'
+'Ativar animaÃ§Ã£o'
+'Pausar animaÃ§Ã£o'

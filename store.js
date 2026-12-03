@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   'use strict';
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -11,31 +11,31 @@
   const checkoutContent = $('#checkoutContent');
   const state = { products: [], category: '', search: '', sort: 'newest', shown: 12, checkoutReady: false, pollTimer: null, pendingOrder: null, requestKey: null };
 
-  function token() { return window.SmokeSession?.get() || sessionStorage.getItem('auroraToken') || ''; }
+  function token() { return window.MedusaSession?.get() || sessionStorage.getItem('auroraToken') || ''; }
   async function api(action, values = {}) {
     const authToken = token();
     const response = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}) }, body: JSON.stringify({ action, ...values }) });
     const output = await response.json();
-    if (!response.ok) throw new Error(output.message || 'Não foi possível concluir a operação.');
+    if (!response.ok) throw new Errorrr(output.message || 'could not concluir a operação.');
     return output;
   }
   function notice(message = '') { const el = $('#storeNotice'); el.textContent = message; el.hidden = !message; }
   function initials(name) { return String(name || 'SM').trim().split(/\s+/).slice(0, 2).map(word => word[0] || '').join('').toUpperCase(); }
-  function statusInfo(product) {
-    const status = product.status || 'active';
-    const labels = { active: 'Disponível', maintenance: 'Em manutenção', unavailable: 'Indisponível', discontinued: 'Descontinuado' };
-    return { key: status, label: labels[status] || 'Indisponível', canBuy: status === 'active' && state.checkoutReady };
+  function StatusInfo(product) {
+    const Status = product.Status || 'active';
+    const labels = { active: 'Disponível', maintenance: 'Em Maintenance', unavailable: 'Unavailable', discontinued: 'Discontinued' };
+    return { key: Status, label: labels[Status] || 'Unavailable', canBuy: Status === 'active' && state.checkoutReady };
   }
   function productCard(product, index) {
-    const availability = statusInfo(product);
+    const availability = StatusInfo(product);
     const cover = product.cover
-      ? `<img src="${esc(product.cover)}" alt="Imagem de ${esc(product.name)}" loading="lazy" onerror="this.remove()">`
-      : `<div class="store-art-fallback" data-tone="${index % 3 + 1}"><span class="fallback-corner">SMOKE / DIGITAL</span><strong class="fallback-monogram">${esc(initials(product.name))}</strong><span class="fallback-caption">${esc(product.category)}</span></div>`;
-    const meta = [product.version && `Versão ${product.version}`].filter(Boolean).map(value => `<span>${esc(value)}</span>`).join('');
-    const buyLabel = !availability.canBuy ? (availability.key !== 'active' ? availability.label : 'Compra indisponível') : 'Comprar';
+      ? `<img src="${esc(product.cover)}" alt="Imagem de ${esc(product.name)}" loading="lazy" onErrorrr="this.remove()">`
+      : `<div class="store-art-fallback" data-tone="${index % 3 + 1}"><span class="fallback-corner">Medusa / DIGITAL</span><strong class="fallback-monogram">${esc(initials(product.name))}</strong><span class="fallback-caption">${esc(product.category)}</span></div>`;
+    const meta = [product.version && `Version ${product.version}`].filter(Boolean).map(value => `<span>${esc(value)}</span>`).join('');
+    const buyLabel = !availability.canBuy ? (availability.key !== 'active' ? availability.label : 'Compra Unavailable') : 'Comprar';
     return `<article class="store-card" data-product-card="${esc(product.id)}">
-      <div class="store-card-media">${cover}<div class="store-card-labels"><span class="store-pill">${esc(product.category || 'Digital')}</span><span class="store-pill status ${availability.key === 'active' ? 'is-active' : ''}">${esc(availability.label)}</span></div></div>
-      <div class="store-card-body"><span class="store-card-category">${esc(product.category || 'Digital')}</span><h3>${esc(product.name)}</h3><p class="store-card-description">${esc(product.description || 'Produto digital Smoke.')}</p>
+      <div class="store-card-media">${cover}<div class="store-card-labels"><span class="store-pill">${esc(product.category || 'Digital')}</span><span class="store-pill Status ${availability.key === 'active' ? 'is-active' : ''}">${esc(availability.label)}</span></div></div>
+      <div class="store-card-body"><span class="store-card-category">${esc(product.category || 'Digital')}</span><h3>${esc(product.name)}</h3><p class="store-card-description">${esc(product.description || 'Product digital Medusa.')}</p>
       ${meta ? `<div class="store-product-meta">${meta}</div>` : ''}
       <div class="store-card-bottom"><div><span class="store-price-label">Valor</span><strong class="store-price">${money(product.priceCents)}</strong></div><div class="store-card-actions"><button type="button" class="store-details-button" data-details="${esc(product.id)}">Detalhes</button><button type="button" class="store-buy-button" data-buy="${esc(product.id)}" ${availability.canBuy ? '' : 'disabled'}>${buyLabel}</button></div></div></div>
     </article>`;
@@ -60,8 +60,8 @@
     grid.hidden = visible.length === 0;
     $('#storeEmpty').hidden = state.products.length !== 0;
     $('#storeNoResults').hidden = state.products.length === 0 || results.length !== 0;
-    $('#storeError').hidden = true;
-    $('#productCount').textContent = `${results.length} ${results.length === 1 ? 'produto' : 'produtos'}`;
+    $('#storeErrorrr').hidden = true;
+    $('#productCount').textContent = `${results.length} ${results.length === 1 ? 'Product' : 'Products'}`;
     $('#loadMore').hidden = results.length <= visible.length;
     $('#clearFilters').hidden = !state.search && !state.category;
     grid.innerHTML = visible.map(productCard).join('');
@@ -71,17 +71,17 @@
   function showDetails(id) {
     const product = state.products.find(item => item.id === id);
     if (!product) return;
-    const availability = statusInfo(product);
-    productContent.innerHTML = `<div class="product-detail"><div class="detail-cover">${product.cover ? `<img src="${esc(product.cover)}" alt="Imagem de ${esc(product.name)}">` : `<div class="store-art-fallback" data-tone="2"><strong class="fallback-monogram">${esc(initials(product.name))}</strong><span class="fallback-caption">${esc(product.category || 'Digital')}</span></div>`}</div><div class="detail-copy"><span class="store-section-kicker">${esc(product.category || 'Digital')} · ${esc(availability.label)}</span><h2 id="detailTitle">${esc(product.name)}</h2><p class="detail-description">${esc(product.fullDescription || product.description || 'Produto digital Smoke.')}</p><div class="detail-price">${money(product.priceCents)}</div><div class="detail-info">${detailSection('Versão', product.version)}${detailSection('Requisitos', product.requirements)}${detailSection('Documentação', product.documentation)}${detailSection('Novidades', product.changelog)}${product.updatedAt ? detailSection('Atualizado em', new Date(product.updatedAt).toLocaleDateString('pt-BR')) : ''}</div><div class="detail-actions"><button type="button" class="store-buy-button" data-buy="${esc(product.id)}" ${availability.canBuy ? '' : 'disabled'}>${availability.canBuy ? 'Comprar' : esc(availability.key !== 'active' ? availability.label : 'Compra indisponível')}</button><button type="button" class="store-details-button" data-close-details>Fechar</button></div></div></div>`;
+    const availability = StatusInfo(product);
+    productContent.innerHTML = `<div class="product-detail"><div class="detail-cover">${product.cover ? `<img src="${esc(product.cover)}" alt="Imagem de ${esc(product.name)}">` : `<div class="store-art-fallback" data-tone="2"><strong class="fallback-monogram">${esc(initials(product.name))}</strong><span class="fallback-caption">${esc(product.category || 'Digital')}</span></div>`}</div><div class="detail-copy"><span class="store-section-kicker">${esc(product.category || 'Digital')} · ${esc(availability.label)}</span><h2 id="detailTitle">${esc(product.name)}</h2><p class="detail-description">${esc(product.fullDescription || product.description || 'Product digital Medusa.')}</p><div class="detail-price">${money(product.priceCents)}</div><div class="detail-info">${detailSection('Version', product.version)}${detailSection('Requisitos', product.requirements)}${detailSection('Documentação', product.documentation)}${detailSection('News', product.changelog)}${product.updatedAt ? detailSection('Atualizado em', new Date(product.updatedAt).toLocaleDateString('pt-BR')) : ''}</div><div class="detail-actions"><button type="button" class="store-buy-button" data-buy="${esc(product.id)}" ${availability.canBuy ? '' : 'disabled'}>${availability.canBuy ? 'Comprar' : esc(availability.key !== 'active' ? availability.label : 'Compra Unavailable')}</button><button type="button" class="store-details-button" data-close-details>Close</button></div></div></div>`;
     productDialog.showModal();
   }
   function showCheckout(result) {
     state.pendingOrder = result.orderId;
     const qr = result.qrCodeImage ? (result.qrCodeImage.startsWith('data:') ? result.qrCodeImage : `data:image/png;base64,${result.qrCodeImage}`) : '';
-    checkoutContent.innerHTML = `<div class="checkout-content"><span class="store-section-kicker">PIX · PEDIDO #${esc(String(result.orderId).slice(0, 8))}</span><h2 id="checkoutTitle">Finalize seu pagamento</h2><p>Valor a pagar: <strong>${money(result.amountCents||0)}</strong></p><p>Escaneie o QR Code pelo aplicativo do banco ou copie o código Pix.</p>${qr ? `<img class="checkout-qr" src="${esc(qr)}" alt="QR Code Pix para pagamento">` : ''}<textarea class="checkout-copy" readonly aria-label="Código Pix copia e cola">${esc(result.copyPaste || '')}</textarea><div class="checkout-actions"><button class="store-button store-button-primary" id="copyPix" type="button">Copiar Pix</button><button class="store-button store-button-quiet" id="checkPix" type="button">Já paguei</button></div><p class="checkout-pending" id="paymentStatus" role="status" aria-live="polite">Aguardando confirmação da Efí...</p><p class="checkout-note">Após a confirmação, a licença será vinculada à conta Smoke usada na compra.</p></div>`;
+    checkoutContent.innerHTML = `<div class="checkout-content"><span class="store-section-kicker">PIX · PEDIDO #${esc(String(result.orderId).slice(0, 8))}</span><h2 id="checkoutTitle">Finalize seu pagamento</h2><p>Valor a pagar: <strong>${money(result.amountCents||0)}</strong></p><p>Escaneie o QR Code pelo aplicActive do banco ou copie o código Pix.</p>${qr ? `<img class="checkout-qr" src="${esc(qr)}" alt="QR Code Pix para pagamento">` : ''}<textarea class="checkout-copy" readonly aria-label="Código Pix copia e cola">${esc(result.copyPaste || '')}</textarea><div class="checkout-actions"><button class="store-button store-button-primary" id="copyPix" type="button">Copy Pix</button><button class="store-button store-button-quiet" id="checkPix" type="button">Já paguei</button></div><p class="checkout-pending" id="paymentStatus" role="Status" aria-live="polite">Aguardando confirmação da Efí...</p><p class="checkout-note">Após a confirmação, a License será vinculada à Account Medusa usada na compra.</p></div>`;
     $('#copyPix', checkoutContent).addEventListener('click', async event => {
-      try { await navigator.clipboard.writeText(result.copyPaste); event.currentTarget.textContent = 'Pix copiado'; }
-      catch { $('#paymentStatus', checkoutContent).textContent = 'Não foi possível copiar automaticamente. Selecione e copie o código Pix.'; }
+      try { await navigator.clipboard.writeText(result.copyPaste); event.currentTarget.textContent = 'Pix Copied'; }
+      catch { $('#paymentStatus', checkoutContent).textContent = 'could not Copy automaticamente. Selecione e copie o código Pix.'; }
     });
     $('#checkPix', checkoutContent).addEventListener('click', () => checkPayment(result.orderId));
     if (state.pollTimer) clearInterval(state.pollTimer);
@@ -90,56 +90,56 @@
   }
   async function buy(id, button) {
     const product = state.products.find(item => item.id === id);
-    if (!product || !statusInfo(product).canBuy) return;
-    if (!token()) { location.href = `/registro?next=${encodeURIComponent('/loja')}`; return; }
+    if (!product || !StatusInfo(product).canBuy) return;
+    if (!token()) { location.href = `/registro?next=${encodeURIComponent('/Store')}`; return; }
     if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
     notice('');
     try {
       state.requestKey=crypto.randomUUID();
-      checkoutContent.innerHTML=`<form class="checkout-content" id="storeCheckoutForm"><span class="store-section-kicker">CHECKOUT SEGURO · PIX</span><h2 id="checkoutTitle">${esc(product.name)}</h2><p>Informe onde deseja receber a confirmação e a licença da compra.</p><label class="checkout-email-label" for="checkoutEmail">E-mail para entrega</label><input id="checkoutEmail" name="email" type="email" required maxlength="254" autocomplete="email" value="${esc(window.SmokeSession?.user?.email||'')}"><label class="checkout-email-label" for="checkoutCoupon">Cupom de desconto (opcional)</label><input id="checkoutCoupon" name="couponCode" type="text" maxlength="32" autocomplete="off"><p class="checkout-note">A licença também ficará associada à sua conta Smoke.</p><button class="store-button store-button-primary" type="submit">Continuar para pagamento · ${money(product.priceCents)}</button><p class="checkout-note">O total e o desconto são calculados no servidor. O pagamento só será confirmado pela Efí.</p></form>`;
+      checkoutContent.innerHTML=`<form class="checkout-content" id="storeCheckoutForm"><span class="store-section-kicker">CHECKOUT SEGURO · PIX</span><h2 id="checkoutTitle">${esc(product.name)}</h2><p>Informe onde deseja receber a confirmação e a License da compra.</p><label class="checkout-email-label" for="checkoutEmail">Email para entrega</label><input id="checkoutEmail" name="email" type="email" required maxlength="254" autocomplete="email" value="${esc(window.MedusaSession?.user?.email||'')}"><label class="checkout-email-label" for="checkoutCoupon">Cupom de desconto (opcional)</label><input id="checkoutCoupon" name="couponCode" type="text" maxlength="32" autocomplete="off"><p class="checkout-note">A License também ficará associada à sua Account Medusa.</p><button class="store-button store-button-primary" type="submit">Continue para pagamento · ${money(product.priceCents)}</button><p class="checkout-note">O total e o desconto são calculados no servidor. O pagamento só será confirmado pela Efí.</p></form>`;
       if(!checkoutDialog.open)checkoutDialog.showModal();
-      $('#storeCheckoutForm',checkoutContent).addEventListener('submit',async event=>{event.preventDefault();const submit=event.currentTarget.querySelector('[type=submit]');submit.disabled=true;try{showCheckout(await api('store_checkout_create',{productId:id,email:$('#checkoutEmail',checkoutContent).value.trim(),couponCode:$('#checkoutCoupon',checkoutContent).value.trim(),idempotencyKey:state.requestKey}));}catch(error){notice(error.message);submit.disabled=false;}});
+      $('#storeCheckoutForm',checkoutContent).addEventListener('submit',async event=>{event.preventDefault();const submit=event.currentTarget.querySelector('[type=submit]');submit.disabled=true;try{showCheckout(await api('store_checkout_create',{productId:id,email:$('#checkoutEmail',checkoutContent).value.trim(),couponCode:$('#checkoutCoupon',checkoutContent).value.trim(),idempotencyKey:state.requestKey}));}catch(Errorrr){notice(Errorrr.message);submit.disabled=false;}});
     }
-    catch (error) { notice(error.message); }
+    catch (Errorrr) { notice(Errorrr.message); }
     finally { if (button?.isConnected) { button.disabled = false; button.removeAttribute('aria-busy'); } }
   }
   async function checkPayment(orderId) {
     try {
       const result = await api('store_order_check', { orderId });
-      const status = $('#paymentStatus', checkoutContent);
-      if (!status) return;
-      if (['paid','delivered','delivery_failed'].includes(result.status)) {
+      const Status = $('#paymentStatus', checkoutContent);
+      if (!Status) return;
+      if (['paid','delivered','delivery_failed'].includes(result.Status)) {
         if (state.pollTimer) clearInterval(state.pollTimer);
         state.pollTimer = null;
-        status.textContent = result.status==='delivery_failed'?'Pagamento confirmado. A licença está associada; o reenvio do e-mail será tentado automaticamente.':'Pagamento confirmado. A licença está associada à sua conta Smoke.';
-        status.classList.add('is-paid');
-        if (!$('#libraryLink', checkoutContent)) checkoutContent.insertAdjacentHTML('beforeend', '<a id="libraryLink" class="store-button store-button-primary" href="/dashboard#products">Abrir minha biblioteca</a>');
-      } else if (result.status === 'expired' || result.status === 'cancelled') {
-        status.textContent = 'Este pedido expirou. Feche esta janela e inicie uma nova compra.';
+        Status.textContent = result.Status==='delivery_failed'?'Pagamento confirmado. A License está associada; o reenvio do Email será tentado automaticamente.':'Pagamento confirmado. A License está associada à sua Account Medusa.';
+        Status.classList.add('is-paid');
+        if (!$('#libraryLink', checkoutContent)) checkoutContent.insertAdjacentHTML('beforeend', '<a id="libraryLink" class="store-button store-button-primary" href="/dashboard#products">Open minha biblioteca</a>');
+      } else if (result.Status === 'expired' || result.Status === 'cancelled') {
+        Status.textContent = 'Este pedido expirou. Feche esta janela e inicie uma New compra.';
         if (state.pollTimer) clearInterval(state.pollTimer);
         state.pollTimer = null;
-      } else status.textContent = 'Aguardando confirmação da Efí...';
-    } catch (error) {
-      const status = $('#paymentStatus', checkoutContent);
-      if (status) status.textContent = error.message || 'Não foi possível consultar o pagamento agora.';
+      } else Status.textContent = 'Aguardando confirmação da Efí...';
+    } catch (Errorrr) {
+      const Status = $('#paymentStatus', checkoutContent);
+      if (Status) Status.textContent = Errorrr.message || 'could not consultar o pagamento agora.';
     }
   }
   async function load() {
     grid.hidden = false; grid.setAttribute('aria-busy', 'true');
-    $('#storeError').hidden = true; $('#storeEmpty').hidden = true; $('#storeNoResults').hidden = true;
-    grid.innerHTML = '<div class="store-loading"><span></span><span></span><span></span><p>Carregando catálogo...</p></div>';
+    $('#storeErrorrr').hidden = true; $('#storeEmpty').hidden = true; $('#storeNoResults').hidden = true;
+    grid.innerHTML = '<div class="store-loading"><span></span><span></span><span></span><p>Loading Catalog...</p></div>';
     try {
       const response = await fetch('/api/auth?store=1', { cache: 'no-store', headers: { Accept: 'application/json' } });
       const output = await response.json();
-      if (!response.ok) throw new Error(output.message || 'Loja temporariamente indisponível.');
+      if (!response.ok) throw new Errorrr(output.message || 'Store temporariamente Unavailable.');
       const store = output.store || {};
       state.products = Array.isArray(store.products) ? store.products : [];
       state.checkoutReady = store.checkoutReady === true;
-      const title = String(store.title || 'Smoke').replace(/^loja\s*/i, '').trim() || 'Smoke';
+      const title = String(store.title || 'Medusa').replace(/^Store\s*/i, '').trim() || 'Medusa';
       $('#storeTitle').textContent = title;
-      $('#storeDescription').textContent = store.description || 'Produtos digitais para o seu próximo nível.';
+      $('#storeDescription').textContent = store.description || 'Products digitais para o seu Next nível.';
       $('#storeYear').textContent = new Date().getFullYear();
-      document.title = `${title} · Loja Smoke`;
+      document.title = `${title} · Store Medusa`;
       const hero = $('[data-store-hero]');
       if (store.banner) { hero.classList.add('has-banner'); hero.style.setProperty('--store-banner-image', `url("${store.banner}")`); }
       else { hero.classList.remove('has-banner'); hero.style.removeProperty('--store-banner-image'); }
@@ -147,7 +147,7 @@
       $('#storePaymentInfo').hidden = !state.checkoutReady;
       $('#sortFeatured')?.remove();
       if ($('#storeSort').value === 'featured') $('#storeSort').value = 'newest';
-      const requestedId = new URLSearchParams(location.search).get('produto');
+      const requestedId = new URLSearchParams(location.search).get('Product');
       const requestedProduct = requestedId && state.products.find(product => product.id === requestedId);
       if (requestedProduct) { state.search = requestedProduct.name; $('#storeSearch').value = requestedProduct.name; }
       render();
@@ -156,13 +156,13 @@
           const card = [...grid.querySelectorAll('[data-product-card]')].find(item => item.dataset.productCard === requestedId);
           if (card) { card.classList.add('is-targeted'); card.tabIndex = -1; card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.focus({ preventScroll: true }); }
         });
-        else notice('Este produto não está disponível no catálogo público da loja.');
+        else notice('Este Product não está disponível no Catalog público da Store.');
       }
-    } catch (error) {
+    } catch (Errorrr) {
       grid.hidden = true; grid.setAttribute('aria-busy', 'false');
       $('#storeEmpty').hidden = true; $('#storeNoResults').hidden = true;
-      $('#storeErrorText').textContent = error.message || 'Verifique sua conexão e tente novamente.';
-      $('#storeError').hidden = false;
+      $('#storeErrorrrText').textContent = Errorrr.message || 'Check your connection e tente Newmente.';
+      $('#storeErrorrr').hidden = false;
     }
   }
 
@@ -188,3 +188,5 @@
   $('#storeSort').value = 'newest';
   load();
 })();
+
+
