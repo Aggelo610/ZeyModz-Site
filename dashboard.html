@@ -1,15 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head><link rel="icon" type="image/png" href="/assets/brand/smoke-logo.png?v=smoke"><link rel="stylesheet" href="/design-tokens.css"><link rel="stylesheet" href="/foundation.css"><link rel="stylesheet" href="/workspace.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Biblioteca · Smoke</title>
-  
-  
-  
-  
-  
-  
+  <title>Library · Medusa</title>
   <link rel="stylesheet" href="discord-admin.css?v=20261016-reconnect4">
   <link rel="stylesheet" href="streams.css?v=20261026-dark-stream-bg2">
   <script src="https://cdn.ably.com/lib/ably.min-2.js" defer onerror="this.onerror=null;this.src='/assets/ably.min.js'"></script>
@@ -23,55 +17,54 @@
   <link rel="stylesheet" href="exe-editor.css?v=20261021-avatar-image-only-v2">
 <link rel="stylesheet" href="/interface.css"><script src="/interface.js" defer></script></head>
 <body class="app-page">
-  <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Fechar menu" hidden></button>
-  <aside class="sidebar" id="sidebar" aria-label="Navegação do painel Smoke">
+  <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close menu" hidden></button>
+  <aside class="sidebar" id="sidebar" aria-label="Medusa dashboard navigation">
     <div class="sidebar-head">
-      <a class="brand" href="/" aria-label="Smoke — página inicial">
+      <a class="brand" href="/" aria-label="Medusa — home">
         <img class="brand-mark" src="/assets/brand/smoke-logo.png" alt="">
-        <span class="brand-copy"><span class="brand-name">SMOKE<span class="brand-dot">.</span></span><small id="brandWorkspaceLabel">DIGITAL WORKSPACE</small></span>
+        <span class="brand-copy"><span class="brand-name">MEDUSA<span class="brand-dot">.</span></span><small id="brandWorkspaceLabel">DIGITAL WORKSPACE</small></span>
       </a>
-      <button type="button" class="sidebar-collapse" id="sidebarCollapse" aria-label="Recolher menu" aria-expanded="true" title="Recolher menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+      <button type="button" class="sidebar-collapse" id="sidebarCollapse" aria-label="Collapse menu" aria-expanded="true" title="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
     </div>
     <div class="user-card">
-      <button type="button" class="avatar-edit-trigger" id="editAvatar" aria-label="Meu perfil" title="Meu perfil"><span class="avatar" id="avatar">A</span><span class="avatar-pencil" aria-hidden="true">✎</span></button>
-      <div class="user-identity"><strong id="username">Carregando…</strong><small id="role"></small></div>
-      <button type="button" class="profile-menu-toggle" id="profileMenuToggle" aria-label="Opções da conta" aria-expanded="false" aria-controls="profileMenu" title="Opções da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+      <button type="button" class="avatar-edit-trigger" id="editAvatar" aria-label="My profile" title="My profile"><span class="avatar" id="avatar">A</span><span class="avatar-pencil" aria-hidden="true">✎</span></button>
+      <div class="user-identity"><strong id="username">Loading...</strong><small id="role"></small></div>
+      <button type="button" class="profile-menu-toggle" id="profileMenuToggle" aria-label="Account options" aria-expanded="false" aria-controls="profileMenu" title="Account options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
       <div class="profile-menu" id="profileMenu" hidden>
-        <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>Meu perfil</a>
-        <a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.8-1l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.8-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.8 1l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1 0 2Z"/></svg>Configurações</a>
-        <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Segurança</a>
+        <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>My profile</a>
+        <a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.8-1l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.8-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.8 1l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1 0 2Z"/></svg>Settings</a>
+        <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Security</a>
         <div class="profile-menu-divider"></div>
-        <button type="button" id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Sair da conta</button>
+        <button type="button" id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Sign out</button>
       </div>
     </div>
-    <section id="adminModePicker" class="admin-mode-picker" aria-label="Modo de visualização" hidden></section>
-    <button type="button" class="sidebar-search-trigger" id="sidebarSearchOpen" aria-label="Buscar funcionalidade" aria-haspopup="dialog" aria-controls="sidebarSearchDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Buscar funcionalidade...</span><kbd>Ctrl K</kbd></button>
-    <nav id="navigation" class="side-nav" aria-label="Seções do painel"></nav>
+    <section id="adminModePicker" class="admin-mode-picker" aria-label="View mode" hidden></section>
+    <button type="button" class="sidebar-search-trigger" id="sidebarSearchOpen" aria-label="Search features" aria-haspopup="dialog" aria-controls="sidebarSearchDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Search features...</span><kbd>Ctrl K</kbd></button>
+    <nav id="navigation" class="side-nav" aria-label="Dashboard sections"></nav>
     <div class="sidebar-footer">
-      <a class="sidebar-health" id="serviceHealth" data-health="unknown" href="#status" aria-label="Status dos serviços: desconhecido">
+      <a class="sidebar-health" id="serviceHealth" data-health="unknown" href="#status" aria-label="Service status: unknown">
         <span class="health-indicator" aria-hidden="true"></span>
-        <span class="health-copy"><strong>Status dos serviços</strong><small id="serviceHealthLabel">Consulte a disponibilidade</small></span>
+        <span class="health-copy"><strong>Service status</strong><small id="serviceHealthLabel">Check availability</small></span>
         <svg class="health-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
-      <div class="side-note" id="sidebarConnection" data-connection="connecting" title="Conexão do painel"><span class="live-dot" aria-hidden="true"></span><span id="syncState" role="status">Conectando…</span></div>
+      <div class="side-note" id="sidebarConnection" data-connection="connecting" title="Dashboard connection"><span class="live-dot" aria-hidden="true"></span><span id="syncState" role="status">Connecting...</span></div>
     </div>
   </aside>
   <main class="app-main">
     <header class="topbar">
-      <div class="topbar-title"><button type="button" class="mobile-nav-trigger" id="sidebarMobileOpen" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 id="pageTitle">Navegar</h1></div>
-      <div class="topbar-tools"><button class="topbar-search" id="topbarSearch" type="button" aria-label="Buscar no painel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Buscar funcionalidades, produtos, usuários...</span><kbd>Ctrl K</kbd></button><button class="topbar-icon" id="notificationsButton" type="button" aria-label="Notificações" aria-expanded="false" aria-controls="notificationsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-count" id="notificationCount" hidden>0</span></button><a class="topbar-icon" href="#chat" aria-label="Comunidade e mensagens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-7a7.5 7.5 0 1 1 17-2.5Z"/><path d="M8 11h8M8 14h5"/></svg></a><button class="topbar-account" id="topbarAccount" type="button" aria-label="Abrir perfil" title="Perfil e segurança"><span class="topbar-avatar" id="topbarAvatar">S</span><span><strong id="topbarUsername">Conta Smoke</strong><small id="topbarRole">Conta</small></span></button><a class="topbar-icon topbar-settings" href="#settings" aria-label="Configurações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.8-1l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.8-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.8 1l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1 0 2Z"/></svg></a><span id="connection" class="badge topbar-connection">Conectando</span><button class="button subtle small topbar-refresh" id="refresh" type="button">↻ Atualizar</button><section class="notification-panel" id="notificationsPanel" hidden aria-label="Notificações"><header><div><strong>Notificações</strong><small id="notificationSummary">Atualizações da sua conta</small></div><button type="button" id="notificationsReadAll">Marcar todas como lidas</button></header><div id="notificationList"></div></section></div>
+      <div class="topbar-title"><button type="button" class="mobile-nav-trigger" id="sidebarMobileOpen" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 id="pageTitle">Browse</h1></div>
+      <div class="topbar-tools"><button class="topbar-search" id="topbarSearch" type="button" aria-label="Search dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Search features, products, users...</span><kbd>Ctrl K</kbd></button><button class="topbar-icon" id="notificationsButton" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notificationsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-count" id="notificationCount" hidden>0</span></button><a class="topbar-icon" href="#chat" aria-label="Community and messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-7a7.5 7.5 0 1 1 17-2.5Z"/><path d="M8 11h8M8 14h5"/></svg></a><button class="topbar-account" id="topbarAccount" type="button" aria-label="Open profile" title="Profile and security"><span class="topbar-avatar" id="topbarAvatar">M</span><span><strong id="topbarUsername">Medusa Account</strong><small id="topbarRole">Account</small></span></button><a class="topbar-icon topbar-settings" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.8-1l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.8-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.8 1l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1 0 2Z"/></svg></a><span id="connection" class="badge topbar-connection">Connecting</span><button class="button subtle small topbar-refresh" id="refresh" type="button">↻ Refresh</button><section class="notification-panel" id="notificationsPanel" hidden aria-label="Notifications"><header><div><strong>Notifications</strong><small id="notificationSummary">Account updates</small></div><button type="button" id="notificationsReadAll">Mark all as read</button></header><div id="notificationList"></div></section></div>
     </header>
     <div id="message" role="status" class="message" hidden></div>
-    <div id="content"><div class="empty">Carregando sua conta…</div></div>
-    <footer class="app-footer">SMOKE / DIGITAL WORKSPACE <span>Web + Windows</span></footer>
+    <div id="content"><div class="empty">Loading your account...</div></div>
+    <footer class="app-footer">MEDUSA / DIGITAL WORKSPACE <span>Web + Windows</span></footer>
   </main>
   <dialog id="sidebarSearchDialog" class="sidebar-search-dialog" aria-labelledby="sidebarSearchTitle">
-    <div class="sidebar-search-dialog-head"><h2 id="sidebarSearchTitle">Buscar no painel</h2><button type="button" class="search-close" id="sidebarSearchClose" aria-label="Fechar busca">Esc</button></div>
-    <label class="sidebar-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Buscar funcionalidades</span><input id="sidebarSearchInput" type="search" placeholder="Buscar funcionalidade..." autocomplete="off" aria-controls="sidebarSearchResults"></label>
-    <div class="sidebar-search-results" id="sidebarSearchResults" role="listbox" aria-label="Resultados da busca"></div>
-    <div class="sidebar-search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span></div>
+    <div class="sidebar-search-dialog-head"><h2 id="sidebarSearchTitle">Search dashboard</h2><button type="button" class="search-close" id="sidebarSearchClose" aria-label="Close search">Esc</button></div>
+    <label class="sidebar-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search features</span><input id="sidebarSearchInput" type="search" placeholder="Search features..." autocomplete="off" aria-controls="sidebarSearchResults"></label>
+    <div class="sidebar-search-results" id="sidebarSearchResults" role="listbox" aria-label="Search results"></div>
+    <div class="sidebar-search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
   </dialog>
-  <dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon-button" aria-label="Fechar">×</button></div><div id="modalBody"></div></dialog>
+  <dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon-button" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
 </body>
 </html>
-
