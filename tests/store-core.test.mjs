@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { calculateStoreCoupon, couponConfiguration } from '../server/store-core.mjs';
+
+const coupon = overrides => ({ code:'SMOKE10',type:'percent',value:10,active:true,minimumCents:0,usedCount:0,reservedCount:0,...overrides });
+const config = overrides => ({ code:'SMOKE10',type:'percent',value:10,minimumCents:0,maxUses:null,startsAt:'',endsAt:'',productIds:[],active:true,...overrides });
+
+test('percent discount calculates cents on server',()=>assert.deepEqual(calculateStoreCoupon(coupon(),1000,'p',100),{discountCents:100,amountCents:900}));
+test('percent discount rounds down fractional cents',()=>assert.equal(calculateStoreCoupon(coupon(),1099,'p',100).discountCents,109));
+test('fixed discount subtracts configured cents',()=>assert.deepEqual(calculateStoreCoupon(coupon({type:'fixed',value:250}),1000,'p',100),{discountCents:250,amountCents:750}));
+test('coupon requires active state',()=>assert.throws(()=>calculateStoreCoupon(coupon({active:false}),1000,'p',100),{status:400}));
+test('coupon rejects before start',()=>assert.throws(()=>calculateStoreCoupon(coupon({startsAt:101}),1000,'p',100),{status:400}));
+test('coupon works at its start instant',()=>assert.equal(calculateStoreCoupon(coupon({startsAt:100}),1000,'p',100).amountCents,900));
+test('coupon rejects after end',()=>assert.throws(()=>calculateStoreCoupon(coupon({endsAt:99}),1000,'p',100),{status:400}));
+test('coupon works at its end instant',()=>assert.equal(calculateStoreCoupon(coupon({endsAt:100}),1000,'p',100).amountCents,900));
+test('coupon enforces product restrictions',()=>assert.throws(()=>calculateStoreCoupon(coupon({productIds:['other']}),1000,'p',100),{status:400}));
+test('coupon allows listed product',()=>assert.equal(calculateStoreCoupon(coupon({productIds:['p']}),1000,'p',100).amountCents,900));
+test('coupon enforces minimum subtotal',()=>assert.throws(()=>calculateStoreCoupon(coupon({minimumCents:1001}),1000,'p',100),{status:400}));
+test('coupon allows exact minimum subtotal',()=>assert.equal(calculateStoreCoupon(coupon({minimumCents:1000}),1000,'p',100).amountCents,900));
+test('coupon checks paid plus reserved uses',()=>assert.throws(()=>calculateStoreCoupon(coupon({maxUses:3,usedCount:2,reservedCount:1}),1000,'p',100),{status:409}));
+test('coupon allows use below cap',()=>assert.equal(calculateStoreCoupon(coupon({maxUses:3,usedCount:1,reservedCount:1}),1000,'p',100).amountCents,900));
+test('coupon prevents zero-value orders',()=>assert.throws(()=>calculateStoreCoupon(coupon({type:'fixed',value:1000}),1000,'p',100),{status:400}));
+test('coupon rejects unsupported type',()=>assert.throws(()=>calculateStoreCoupon(coupon({type:'other'}),1000,'p',100),{status:400}));
+test('coupon config normalizes code uppercase',()=>assert.equal(couponConfiguration(config({code:'smoke_10'}),100).code,'SMOKE_10'));
+test('coupon config accepts 99 percent',()=>assert.equal(couponConfiguration(config({value:99}),100).value,99));
+test('coupon config rejects 100 percent',()=>assert.throws(()=>couponConfiguration(config({value:100}),100),{status:400}));
+test('coupon config rejects malformed code',()=>assert.throws(()=>couponConfiguration(config({code:'x'}),100),{status:400}));
+test('coupon config rejects negative minimum',()=>assert.throws(()=>couponConfiguration(config({minimumCents:-1}),100),{status:400}));
+test('coupon config rejects zero max uses',()=>assert.throws(()=>couponConfiguration(config({maxUses:0}),100),{status:400}));
+test('coupon config rejects end before start',()=>assert.throws(()=>couponConfiguration(config({startsAt:'2026-01-02T00:00:00Z',endsAt:'2026-01-01T00:00:00Z'}),100),{status:400}));

@@ -1,0 +1,35 @@
+.discord-verification{position:relative;isolation:isolate;overflow:hidden;margin:28px -8px -8px;padding:0 24px 24px;text-align:center;border:1px solid #343740;border-radius:22px;background:radial-gradient(ellipse at 50% 0,#242832 0,transparent 68%),#15171c;box-shadow:0 22px 58px #0008}
+.discord-verification-banner{height:96px;margin:0 -24px;background:radial-gradient(ellipse at 50% 110%,rgba(34,197,94,0.251),transparent 48%),linear-gradient(130deg,#23272c,#15171c 55%,#20242a);border-bottom:1px solid #343740}
+.discord-verification-logo{width:78px;height:78px;object-fit:contain;margin-top:-42px;padding:10px;border:1px solid #454b50;border-radius:22px;background:#15171c;box-shadow:0 0 35px rgba(34,197,94,0.125)}
+.discord-verification h3{margin:13px 0 22px;color:#f6f7f8;font-size:24px;letter-spacing:-.04em}
+.discord-verification-lead{margin:-12px auto 20px;color:#aeb4c1;font-size:12px;line-height:1.6}
+.discord-verification-steps{display:flex;align-items:flex-start;justify-content:center;gap:0;max-width:350px;margin:0 auto 23px;padding:0;list-style:none}
+.discord-verification-steps li{position:relative;display:grid;justify-items:center;gap:7px;width:33.33%;color:#878b95;font-size:11px}
+.discord-verification-steps li:not(:last-child):after{position:absolute;content:"";height:1px;top:15px;left:calc(50% + 22px);right:calc(-50% + 22px);background:#383b45}
+.discord-verification-steps li span{z-index:1;display:grid;place-items:center;width:31px;height:31px;border:1px solid #3c404b;border-radius:50%;background:#1b1e25;color:#a8acb7;font-weight:700}
+.discord-verification-steps li.complete span{border-color:var(--accent);background:var(--line);color:var(--accent)}
+.discord-verification-steps li.current span{border-color:#8794ff;background:#27283a;color:#c3caff;box-shadow:0 0 18px #6674ff32}
+.discord-verification-spinner{display:inline-block;width:13px;height:13px;border:2px solid #7883bf;border-top-color:#fff;border-radius:50%;animation:smoke-auth-spin .75s linear infinite}
+.discord-verification-steps .discord-verification-spinner{width:12px;height:12px}
+@keyframes smoke-auth-spin{to{transform:rotate(360deg)}
+}
+.discord-verification-secure{display:inline-flex;align-items:center;gap:8px;margin:0 auto 18px;padding:8px 15px;border:1px solid #343940;border-radius:999px;color:#bdc2cc;font-size:11px}
+.discord-verification-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;border:1px solid var(--accent);background:linear-gradient(110deg,var(--line),var(--panel));color:var(--text);font-weight:700}
+.discord-verification-button:hover{box-shadow:0 0 25px rgba(34,197,94,0.153)}
+.discord-verification-button:disabled{opacity:.65;cursor:wait}
+.discord-verification-note{display:block;max-width:390px;margin:15px auto 0;color:#8d929c;font-size:10px;line-height:1.6}
+.discord-verification-error{min-height:0;margin:0 0 12px;color:#ff9aa2;font-size:12px;line-height:1.5}
+.discord-verification-error:empty{display:none}
+.discord-verification-restart{display:block;margin:13px auto 0;border:0;background:none;color:#a9afb8;font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.discord-verification-restart:hover{color:#fff}
+@media(max-width:600px){.discord-verification{margin:22px -5px -5px;padding:0 17px 19px;border-radius:18px}
+.discord-verification-banner{margin:0 -17px;height:78px}
+.discord-verification-logo{width:68px;height:68px;margin-top:-35px}
+.discord-verification h3{font-size:22px}
+.discord-verification-steps{max-width:310px}
+}
+@media(prefers-reduced-motion:no-preference){.discord-verification{animation:smoke-rise-in .4s cubic-bezier(.2,.7,.25,1) both}
+.discord-verification-logo{animation:smoke-soft-glow 3s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.discord-verification-spinner{animation:none;border-top-color:#7883bf}
+}

@@ -1,0 +1,16 @@
+import { copyFile, mkdir, rm } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url)), dist = resolve(root, 'dist');
+if (dirname(dist) !== resolve(root)) throw new Error('Destino inválido');
+await rm(dist, { recursive: true, force: true }); await mkdir(dist, { recursive: true });
+const files = ['index.html','site.css','clean.css','site.js','dashboard.html','dashboard.js','login.html','register.html','auth.js','qr-login.js','qrcode.js','status.html','chat.js','support.js'];
+for (const file of files) await copyFile(resolve(root, file), resolve(dist, file));
+await mkdir(resolve(dist,'assets/brand'),{recursive:true});
+await copyFile(resolve(root,'assets/brand/smoke-logo.png'),resolve(dist,'assets/brand/smoke-logo.png'));
+await copyFile(resolve(root,'assets/brand/smoke-animated.gif'),resolve(dist,'assets/brand/smoke-animated.gif'));
+await copyFile(resolve(root,'assets/brand/google-icon.png'),resolve(dist,'assets/brand/google-icon.png'));
+await copyFile(resolve(root,'assets/brand/discord-icon.png'),resolve(dist,'assets/brand/discord-icon.png'));
+await copyFile(resolve(root,'node_modules/ably/build/ably.min.js'),resolve(dist,'assets/ably.min.js'));
+await copyFile(resolve(root,'node_modules/ably/LICENSE'),resolve(dist,'assets/ably-LICENSE.txt'));
+console.log(`Smoke: ${files.length} páginas/scripts + logo, GIF animado e SDK do chat. Código e segredos não são publicados.`);

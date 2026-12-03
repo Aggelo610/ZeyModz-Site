@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0d">
+  <title>Smoke Multiloader</title>
+  <link rel="stylesheet" href="/multiloader/styles.css">
+  <script src="/session.js" defer></script>
+  <script src="/multiloader/app.js" defer></script>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen" hidden>
+    <form class="login-card" id="loginForm">
+      <img src="/assets/brand/smoke-logo.png" alt="Smoke Digital" class="login-logo" id="loginLogo">
+      <span class="eyebrow">SMOKE DIGITAL</span><h1>Entre na sua conta</h1>
+      <p>Acesse seus produtos, licenças e atualizações.</p>
+      <label>Usuário ou e-mail<input name="username" autocomplete="username" required></label>
+      <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+      <label class="totp-field" hidden>Código autenticador<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}"></label>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <button class="primary-button" type="submit">Entrar na Smoke <span>↗</span></button>
+      <a href="/login?next=%2Fmultiloader%2F">Usar outras opções de acesso</a>
+      <a href="/downloads/Smoke-Multiloader-Windows.zip" download>Baixar aplicativo Windows ↓</a>
+    </form>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/multiloader/" aria-label="Smoke Multiloader início"><img src="/assets/brand/smoke-logo.png" alt="Smoke" id="brandLogo"></a>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <button data-view="home" class="nav-item active"><i data-icon="home"></i><span>Início</span></button>
+        <button data-view="catalog" class="nav-item"><i data-icon="grid"></i><span>Catálogo</span></button>
+        <button data-view="licenses" class="nav-item"><i data-icon="license"></i><span>Licenças</span></button>
+        <button data-view="updates" class="nav-item"><i data-icon="clock"></i><span>Atualizações</span></button>
+        <button data-view="community" class="nav-item"><i data-icon="chat"></i><span>Comunidade</span></button>
+        <button data-view="favorites" class="nav-item"><i data-icon="heart"></i><span>Favoritos</span></button>
+        <button data-view="history" class="nav-item"><i data-icon="history"></i><span>Histórico</span></button>
+      </nav>
+      <div class="side-bottom">
+        <button data-view="settings" class="nav-item"><i data-icon="settings"></i><span>Configurações</span></button>
+        <button class="user-card" id="profileButton"><span class="avatar" id="sidebarAvatar">S</span><span class="user-copy"><strong id="sidebarName">Smoke</strong><small><i class="online-dot"></i> Online</small></span><span>›</span></button>
+        <button class="nav-item logout" id="logoutButton"><i data-icon="logout"></i><span>Sair</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Abrir navegação"><i data-icon="menu"></i></button>
+        <label class="search-box"><i data-icon="search"></i><input id="searchInput" type="search" placeholder="Pesquisar produtos, categorias..." aria-label="Pesquisar produtos e categorias"><kbd>Ctrl K</kbd></label>
+        <div class="top-actions">
+          <button class="icon-button notification-trigger" id="notificationButton" aria-label="Notificações"><i data-icon="bell"></i><span class="notification-dot" id="notificationDot" hidden></span></button>
+          <button class="account-trigger" id="accountButton"><span class="avatar small-avatar" id="topAvatar">S</span><strong id="topName">Smoke</strong><span class="chevron">⌄</span></button>
+          <button class="window-button" aria-label="Minimizar janela" title="Controle nativo do aplicativo desktop" disabled>−</button><button class="window-button close" aria-label="Fechar janela" title="Controle nativo do aplicativo desktop" disabled>×</button>
+        </div>
+      </header>
+      <div class="connection-notice" id="connectionNotice" hidden role="status"></div>
+      <div class="toast" id="toast" role="status" hidden></div>
+      <div class="workspace" id="workspace" aria-live="polite"><div class="loading-state"><span class="spinner"></span>Conectando à sua conta Smoke…</div></div>
+    </main>
+  </div>
+  <dialog class="modal" id="modal"><button class="modal-close" data-close aria-label="Fechar">×</button><div id="modalContent"></div></dialog>
+</body>
+</html>

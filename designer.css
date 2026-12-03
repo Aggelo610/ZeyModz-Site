@@ -1,0 +1,25 @@
+/* Ajustes visuais editáveis: preservar a arte e dar contraste aos controles. */
+html,body{font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;cursor:default;}
+button,a,label,[role="button"],select{cursor:pointer;}
+button:disabled{cursor:wait;}
+.button,.side-link,.avatar-choice,.badge,.admin-mode-button{font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;}
+.product-cover{height:150px;aspect-ratio:16/9;background:#11151a;}
+.product-cover img{object-fit:cover!important;object-position:center!important;background:#11151a;transform-origin:center;transition:transform 1.2s ease,filter 1.2s ease,object-position 1.2s ease;}
+.product-card{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;}
+.product-card:hover{transform:translateY(-5px);border-color:inherit!important;box-shadow:0 16px 30px #0008;}
+.product-card:hover .product-cover img{animation:smoke-card-image 4s ease-in-out infinite alternate;filter:brightness(1.12) saturate(1.08);}
+@keyframes smoke-card-image{from{transform:scale(1.04) translate3d(-1%,0,0)}to{transform:scale(1.16) translate3d(1%,0,0)}}
+.showcase-admin-preview img{object-fit:contain!important;background:#11151a;}
+.button:not(.danger),.button.subtle:not(.danger),.row-actions button,.product-bottom .button,.profile-avatar-upload .button,.modal-actions .button{background:#f5f6f7!important;color:#17191d!important;border:1px solid #f5f6f7!important;border-radius:999px!important;box-shadow:0 3px 12px #0003;min-height:38px;padding:9px 17px!important;}
+.button:not(.danger):hover,.button.subtle:not(.danger):hover,.row-actions button:hover,.product-bottom .button:hover,.profile-avatar-upload .button:hover,.modal-actions .button:hover{background:#fff!important;color:#0b0d10!important;transform:translateY(-2px);box-shadow:0 8px 22px #0005;}
+.product-bottom .button{font-weight:700;letter-spacing:.01em;}
+.avatar-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;padding-top:4px;}
+.avatar-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:112px;padding:14px 10px;border:1px solid #3b4149;border-radius:18px;background:linear-gradient(145deg,#252a31,#171a1f);color:#f4f6f8;font-size:12px;font-weight:700;letter-spacing:.02em;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;}
+.avatar-choice:hover,.avatar-choice.selected{transform:translateY(-3px);border-color:#f5f6f7;background:linear-gradient(145deg,#f5f6f7,#dfe4e8);color:#17191d;box-shadow:0 10px 22px #0006;}
+.avatar-choice-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#f5f6f7;color:#17191d;font-size:28px;line-height:1;box-shadow:0 4px 12px #0003;flex:0 0 52px;}
+.avatar-choice:hover .avatar-choice-icon,.avatar-choice.selected .avatar-choice-icon{background:#17191d;color:#f5f6f7;}
+.profile-avatar-panel{padding:28px;}
+.profile-avatar-upload{padding-top:8px;border-top:1px solid #30353d;}
+.profile-avatar-large{width:88px;height:88px;border-radius:24px;font-size:40px;box-shadow:0 10px 25px #0005;}
+@media(max-width:760px){.avatar-choices{grid-template-columns:repeat(2,minmax(0,1fr));}.product-cover{height:145px;}}
+.avatar-modal-copy{min-width:min(100%,520px);padding:2px 0}.avatar-modal-copy>p{margin:0 0 16px;color:#aeb6bd;font-size:13px}.avatar-modal-tabs{display:flex;gap:7px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #30353d}.avatar-modal-tabs button{padding:8px 14px;border:1px solid #343a42;border-radius:999px;background:#171a1f;color:#b8c0c8;font-size:11px}.avatar-modal-tabs button.selected,.avatar-modal-tabs button:hover{background:#f5f6f7;color:#17191d;border-color:#f5f6f7}.avatar-modal-tabs button:disabled{opacity:.4}.avatar-modal-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:270px;overflow:auto;padding:2px 3px 8px}.avatar-modal-upload{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid #30353d}.avatar-modal-upload>span{font-size:11px;color:#9ca5ad}

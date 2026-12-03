@@ -1,0 +1,8 @@
+// One-off source update. Internal store/session identifiers stay compatible.
+import { readFile, writeFile } from 'node:fs/promises';
+const pages=['index.html','login.html','register.html','dashboard.html','status.html'];
+for(const file of pages){let source=await readFile(new URL('../'+file,import.meta.url),'utf8');source=source.replaceAll('Aurora','Smoke').replace(/<a class="brand([^\"]*)" href="\/">a<span>.*?<\/span><\/a>/g,'<a class="brand$1" href="/"><img class="brand-mark" src="/assets/brand/smoke-logo.png" alt=""><span>SMOKE<span class="brand-dot">.</span></span></a>');await writeFile(new URL('../'+file,import.meta.url),source);}
+for(const file of ['auth.js','dashboard.js']){let source=await readFile(new URL('../'+file,import.meta.url),'utf8');source=source.replaceAll('Aurora','Smoke').replaceAll('AURORA / DIGITAL WORKSPACE','SMOKE / DIGITAL WORKSPACE');await writeFile(new URL('../'+file,import.meta.url),source);}
+let css=await readFile(new URL('../site.css',import.meta.url),'utf8');
+css=css.replace(/#([a-f\d]{6})([a-f\d]{2})?\b/gi,(match,hex,alpha='')=>{let [r,g,b]=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;if(!d)return match;let h=max===r?((g-b)/d+(g<b?6:0)):max===g?(b-r)/d+2:(r-g)/d+4;h/=6;if(h<.40||h>.73)return match;const l=(max+min)/2,s=d/(1-Math.abs(2*l-1)),newS=Math.min(.78,s*.85+.05),c=(1-Math.abs(2*l-1))*newS,x=c*(1-Math.abs((112/60)%2-1)),m=l-c/2;return '#'+[x+m,c+m,m].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')+alpha;});
+await writeFile(new URL('../site.css',import.meta.url),css);

@@ -1,0 +1,11 @@
+node_modules/
+.netlify/
+dist/
+public/
+netlify/entrypoints/
+.env
+.env.*
+!.env.example
+.local-data/
+.preview-data/
+data/

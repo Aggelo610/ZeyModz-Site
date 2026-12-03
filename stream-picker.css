@@ -1,0 +1,15 @@
+.stream-share-dialog{width:min(620px,100%)}
+.stream-share-dialog h3{margin-bottom:8px}
+.stream-share-intro{font-size:12px;line-height:1.65;margin:0 0 18px}
+.stream-share-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stream-share-option{min-height:132px;padding:16px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;color:var(--text);border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,var(--line),var(--panel));cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.stream-share-option:hover,.stream-share-option:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 0 22px rgba(34,197,94,0.094);outline:none}
+.stream-share-option>span{font-size:23px;color:var(--accent)}
+.stream-share-option strong{font-size:12px}
+.stream-share-option small{font-size:10px;color:var(--muted);line-height:1.4}
+.stream-share-note{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);line-height:1.5}
+@media(max-width:600px){.stream-share-options{grid-template-columns:1fr}
+.stream-share-option{min-height:0;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}
+.stream-share-option>span{grid-row:span 2}
+.stream-share-dialog{padding:22px}
+}
